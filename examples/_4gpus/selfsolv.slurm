@@ -25,5 +25,16 @@ export NUMEXPR_NUM_THREADS=1
 export OPENMM_CPU_THREADS=1
 export OMPI_MCA_hwloc_base_binding_policy=none
 export PYTHONUNBUFFERED=1
+
+RUN_MODE=production
+INPUT_DIR="$SLURM_SUBMIT_DIR/input"
+RUN_DIR="$SLURM_SUBMIT_DIR/$RUN_MODE"
+
 cd "$SLURM_SUBMIT_DIR"
-/data/home2/dg003433/miniforge3/envs/felis/bin/python run_selfsolv.py --mode production
+/data/home2/dg003433/miniforge3/envs/felis/bin/python run_selfsolv.py \
+    --mode "$RUN_MODE" \
+    --input-dir "$INPUT_DIR" \
+    --prepare-dir "$RUN_DIR/prepare" \
+    --equil-dir "$RUN_DIR/equil" \
+    --trj-dir "$RUN_DIR/trj" \
+    --analysis-dir "$RUN_DIR/analysis"
